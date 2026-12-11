@@ -255,7 +255,7 @@ Lặp vị trí `1,1` → `2,1` → ... → `20,1`.
 
 ![Brute-force bằng Burp Intruder](images/image31.png)
 
-> 🤖 Xem script tự động [`brute_force.py`](#-scripts) bên dưới.
+> 🤖 Xem script tự động [`blind-sqli-conditional-responses.py`](#-scripts) bên dưới.
 
 ---
 
@@ -386,7 +386,7 @@ Oracle thời gian: điều kiện TRUE → `pg_sleep(10)` làm response trễ ~
 ![Brute-force bằng Burp Intruder](images/image47.png)
 
 > 💡 `%3B` là URL-encode của `;` để không bị hiểu nhầm là dấu ngăn cách cookie.
-> 🤖 Xem script tự động [`hehe.py`](#-scripts) bên dưới.
+> 🤖 Xem script tự động [`blind-sqli-time-delays-info-retrieval.py`](#-scripts) bên dưới.
 
 ---
 
@@ -394,14 +394,14 @@ Oracle thời gian: điều kiện TRUE → `pg_sleep(10)` làm response trễ ~
 
 Hai script Python tự động khai thác Blind SQLi, thay cho Burp Intruder:
 
-### `brute_force.py` — Boolean-based (conditional responses)
+### `blind-sqli-conditional-responses.py` — Boolean-based (conditional responses)
 
 Dò mật khẩu `administrator` dựa trên sự xuất hiện của chuỗi `"Welcome back"`. Dùng đa luồng (`ThreadPoolExecutor`) để tăng tốc.
 
 - Có bước **sanity check** (`1=1` vs `1=2`) để kiểm tra oracle trước khi chạy.
 - Tự động dò độ dài mật khẩu rồi brute-force từng ký tự.
 
-### `hehe.py` — Time-based (time delays)
+### `blind-sqli-time-delays-info-retrieval.py` — Time-based (time delays)
 
 Dò mật khẩu dựa trên độ trễ của `pg_sleep(10)`. Dùng **binary search** trên mã ASCII (~7 request/ký tự).
 
@@ -422,8 +422,8 @@ TRACKING_PREFIX = "..."                            # giá trị TrackingId gốc
 
 ```bash
 pip install requests
-python brute_force.py   # boolean-based
-python hehe.py          # time-based
+python blind-sqli-conditional-responses.py        # boolean-based
+python blind-sqli-time-delays-info-retrieval.py   # time-based
 ```
 
 ---
