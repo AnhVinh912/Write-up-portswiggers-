@@ -10,11 +10,15 @@ Tổng hợp write-up các lab trên [PortSwigger Web Security Academy](https://
 |--------|:------:|----------|
 | [💉 SQL Injection](SQL-Injection/) | 13 | UNION attack, Blind SQLi (boolean, error, time-based), error-based, kèm script Python tự động |
 | [🧨 Cross-Site Scripting (XSS)](XSS/) | 13 | DOM XSS, AngularJS injection, bypass WAF/filter, JS string & template literal context, XSS → bypass CSRF |
+| [🔐 Access Control](Access-Control/) | 4 | Bypass qua `X-Original-URL`, đổi HTTP method, multi-step process, Referer-based |
 
 ## 🗂️ Cấu trúc
 
 ```
 .
+├── Access-Control/
+│   ├── README.md
+│   └── images/
 ├── SQL-Injection/
 │   ├── README.md
 │   ├── images/
